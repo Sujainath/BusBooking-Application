@@ -766,6 +766,103 @@ body {
 
 
 /* =========================================================
+   FREE HOSTING NOTICE MODAL (SHOWS ONCE PER VISIT)
+   ========================================================= */
+
+.host-notice-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    background: rgba(9, 13, 17, 0.68);
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.host-notice-modal.show {
+    display: flex;
+}
+
+.host-notice-card {
+    width: 100%;
+    max-width: 390px;
+    background: #1b242c;
+    padding: 30px 28px 26px;
+    border-radius: 10px;
+    border: 1px solid var(--border-hover);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+    text-align: center;
+    animation: adminModalAppear 0.22s ease-out;
+}
+
+.host-notice-icon {
+    width: 46px;
+    height: 46px;
+    margin: 0 auto 16px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    border: 1px solid rgba(200, 109, 59, 0.35);
+    color: var(--accent-hover);
+}
+
+.host-notice-eyebrow {
+    color: var(--accent-hover);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.host-notice-card h3 {
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    margin-bottom: 10px;
+}
+
+.host-notice-card p {
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.host-notice-card p strong {
+    color: var(--text-soft);
+    font-weight: 600;
+}
+
+.host-notice-btn {
+    width: 100%;
+    height: 44px;
+    border: none;
+    border-radius: 7px;
+    background: var(--accent);
+    color: #fffdfa;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.18s ease, transform 0.15s ease;
+}
+
+.host-notice-btn:hover {
+    background: var(--accent-hover);
+}
+
+.host-notice-btn:active {
+    background: var(--accent-active);
+    transform: translateY(1px);
+}
+
+
+/* =========================================================
    RESPONSIVE
    ========================================================= */
 

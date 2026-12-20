@@ -2,46 +2,36 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Create Account | On Time Travels</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- SAME LOGIN CSS -->
-    <link
-        rel="stylesheet"
-        href="login.css"
-    >
-
+    <link rel="stylesheet" href="login.css">
 </head>
-
 
 <body>
 
     <main class="login-page">
 
-
-        <!-- =================================================
-             LEFT BRANDING
-             Same as Login Page
-             ================================================= -->
-
+        <!-- Left Photographic Hero with Cinematic Motion -->
         <section class="login-brand">
+
+            <div class="hero-photo" aria-hidden="true"></div>
+            <div class="hero-mist" aria-hidden="true"></div>
+            <canvas class="hero-rain-canvas" id="heroRain" aria-hidden="true"></canvas>
+            <div class="hero-light-shimmer" aria-hidden="true"></div>
 
             <div class="brand-content">
 
-                <div class="brand-logo">
-                    OTT
+                <div class="brand-badge">
+                    <div class="brand-logo">OTT</div>
+                    <p class="brand-name">ON TIME TRAVELS</p>
                 </div>
-
-                <p class="brand-name">
-                    ON TIME TRAVELS
-                </p>
 
                 <h1>
                     Start your<br>
@@ -54,23 +44,15 @@
                     buses across South India.
                 </p>
 
-               
-
             </div>
 
         </section>
 
 
-        <!-- =================================================
-             REGISTER SECTION
-             ================================================= -->
-
+        <!-- Register Section -->
         <section class="login-section">
 
             <div class="login-card register-card">
-
-
-                <!-- Header -->
 
                 <div class="login-header">
 
@@ -88,60 +70,32 @@
 
                 </div>
 
-
-                <!-- Register Form -->
-
-                <form
-                    id="registerForm"
-                    class="register-form"
-                >
-
-
-                    <!-- Full Name -->
+                <form id="registerForm" class="register-form">
 
                     <div class="form-group">
-
-                        <label for="fullName">
-                            Full name
-                        </label>
-
+                        <label for="fullName">Full name</label>
                         <input
                             type="text"
                             id="fullName"
                             placeholder="Enter your full name"
                             required
                         >
-
                     </div>
-
-
-                    <!-- Email + Phone -->
 
                     <div class="register-row">
 
-
                         <div class="form-group">
-
-                            <label for="email">
-                                Email address
-                            </label>
-
+                            <label for="email">Email address</label>
                             <input
                                 type="email"
                                 id="email"
                                 placeholder="Enter your email"
                                 required
                             >
-
                         </div>
 
-
                         <div class="form-group">
-
-                            <label for="phone">
-                                Phone number
-                            </label>
-
+                            <label for="phone">Phone number</label>
                             <input
                                 type="tel"
                                 id="phone"
@@ -149,109 +103,59 @@
                                 maxlength="10"
                                 required
                             >
-
                         </div>
 
                     </div>
 
-
-                    <!-- Gender -->
-
                     <div class="form-group">
-
-                        <label for="gender">
-                            Gender
-                        </label>
-
-                        <select
-                            id="gender"
-                            required
-                        >
-
-                            <option value="">
-                                Select gender
-                            </option>
-
-                            <option value="MALE">
-                                Male
-                            </option>
-
-                            <option value="FEMALE">
-                                Female
-                            </option>
-
+                        <label for="gender">Gender</label>
+                        <select id="gender" required>
+                            <option value="">Select gender</option>
+                            <option value="MALE">Male</option>
+                            <option value="FEMALE">Female</option>
                         </select>
-
                     </div>
-
-
-                    <!-- Password + Confirm Password -->
 
                     <div class="register-row">
 
-
                         <div class="form-group">
-
-                            <label for="password">
-                                Password
-                            </label>
-
+                            <label for="password">Password</label>
                             <input
                                 type="password"
                                 id="password"
                                 placeholder="Create password"
                                 required
                             >
-
                         </div>
 
-
                         <div class="form-group">
-
-                            <label for="confirmPassword">
-                                Confirm password
-                            </label>
-
+                            <label for="confirmPassword">Confirm password</label>
                             <input
                                 type="password"
                                 id="confirmPassword"
                                 placeholder="Confirm password"
                                 required
                             >
-
                         </div>
 
                     </div>
 
-
-                    <!-- Create Account -->
-
-                    <button
-                        type="submit"
-                        class="login-btn"
-                    >
+                    <button type="submit" class="login-btn">
                         Create Account
                     </button>
 
                 </form>
 
-
-               
                 <div class="divider">
                     <span>OR</span>
                 </div>
 
-
                 <p class="account-switch register-text">
-
                     Already have an account?
-
                     <a href="index.html">
                         Sign in
                     </a>
-
                 </p>
-
 
             </div>
 
@@ -261,20 +165,13 @@
 
 
     <!-- Popup -->
-
-    <div
-        id="popup"
-        class="popup"
-    >
+    <div id="popup" class="popup">
 
         <div class="popup-content">
 
             <span id="popupMessage"></span>
 
-            <button
-                type="button"
-                id="popupClose"
-            >
+            <button type="button" id="popupClose">
                 ×
             </button>
 
@@ -284,6 +181,75 @@
 
 
     <script src="register.js"></script>
+    <script>
+        (function () {
+            const canvas = document.getElementById("heroRain");
+            if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            const ctx = canvas.getContext("2d");
+            const container = canvas.parentElement;
+            let width = 0, height = 0, dpr = 1;
+            const drops = [];
+            const COUNT = 68;
+
+            function resize() {
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = container.clientWidth;
+                height = container.clientHeight;
+                canvas.width = Math.max(1, Math.floor(width * dpr));
+                canvas.height = Math.max(1, Math.floor(height * dpr));
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            function makeDrop(randomY) {
+                const depth = Math.random();
+                return {
+                    x: Math.random() * (width + 80) - 40,
+                    y: randomY ? Math.random() * height : -30 - Math.random() * 120,
+                    len: 10 + depth * 18,
+                    vy: 9 + depth * 10,
+                    vx: 1.2 + depth * 1.4,
+                    alpha: 0.08 + depth * 0.2,
+                    width: 0.55 + depth * 0.65
+                };
+            }
+
+            resize();
+            for (let i = 0; i < COUNT; i++) drops.push(makeDrop(true));
+
+            window.addEventListener("resize", resize);
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                ctx.lineCap = "round";
+
+                for (let i = 0; i < drops.length; i++) {
+                    const d = drops[i];
+                    const tx = d.x - d.vx * (d.len / d.vy);
+                    const ty = d.y - d.len;
+
+                    const grad = ctx.createLinearGradient(tx, ty, d.x, d.y);
+                    grad.addColorStop(0, "rgba(214, 228, 236, 0)");
+                    grad.addColorStop(1, "rgba(226, 238, 245, " + d.alpha.toFixed(3) + ")");
+
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = d.width;
+                    ctx.beginPath();
+                    ctx.moveTo(tx, ty);
+                    ctx.lineTo(d.x, d.y);
+                    ctx.stroke();
+
+                    d.x += d.vx;
+                    d.y += d.vy;
+
+                    if (d.y - d.len > height || d.x > width + 60) {
+                        drops[i] = makeDrop(false);
+                    }
+                }
+                requestAnimationFrame(draw);
+            }
+            requestAnimationFrame(draw);
+        })();
+    </script>
 
 </body>
 

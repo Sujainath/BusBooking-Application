@@ -183,6 +183,27 @@
     </main>
 
 
+    <!-- Free Hosting Notice Modal (shows once per session after 2s) -->
+    <div id="hostNoticeModal" class="host-notice-modal" role="dialog" aria-modal="true" aria-labelledby="hostNoticeTitle">
+        <div class="host-notice-card">
+            <div class="host-notice-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <polyline points="12 7 12 12 15.5 14"></polyline>
+                </svg>
+            </div>
+            <p class="host-notice-eyebrow">Quick Note</p>
+            <h3 id="hostNoticeTitle">First load may take a moment</h3>
+            <p>
+                This website runs on a <strong>free hosting plan</strong>, so the server may take
+                <strong>45–60 seconds</strong> to wake up on your first request.
+                Please wait a moment after clicking Sign In.
+            </p>
+            <button type="button" id="hostNoticeBtn" class="host-notice-btn">Got it</button>
+        </div>
+    </div>
+
+
     <!-- Popup Notification -->
     <div id="popup" class="popup">
 
@@ -267,6 +288,43 @@
                 requestAnimationFrame(draw);
             }
             requestAnimationFrame(draw);
+        })();
+
+        (function () {
+            const NOTICE_KEY = "ott_host_notice_seen";
+            const modal = document.getElementById("hostNoticeModal");
+            const btn = document.getElementById("hostNoticeBtn");
+            if (!modal || !btn) return;
+
+            let alreadySeen = false;
+            try {
+                alreadySeen = sessionStorage.getItem(NOTICE_KEY) === "1";
+            } catch (e) {
+                alreadySeen = false;
+            }
+            if (alreadySeen) return;
+
+            function closeNotice() {
+                modal.classList.remove("show");
+                try {
+                    sessionStorage.setItem(NOTICE_KEY, "1");
+                } catch (e) {}
+            }
+
+            btn.addEventListener("click", closeNotice);
+            modal.addEventListener("click", function (event) {
+                if (event.target === modal) closeNotice();
+            });
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape" && modal.classList.contains("show")) {
+                    closeNotice();
+                }
+            });
+
+            setTimeout(function () {
+                modal.classList.add("show");
+                btn.focus();
+            }, 2000);
         })();
     </script>
 
